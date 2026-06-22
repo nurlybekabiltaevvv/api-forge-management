@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+/* Custom scrollbar styles */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2e3e;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3f52;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb {
+  background: #d1d5e0;
+}
+
+html:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: #b0b5c4;
+}
+
+/* Base styles */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background: rgba(124, 58, 237, 0.3);
+  color: inherit;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.5);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+/* Input reset */
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Code font */
+code, pre, .font-mono {
+  font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', 'JetBrains Mono', Menlo, Monaco, 'Courier New', monospace;
+  font-size-adjust: 0.5;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.4); }
+  50% { box-shadow: 0 0 0 4px rgba(124, 58, 237, 0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.15s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.2s ease-out;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Checkbox style */
+input[type="checkbox"] {
+  cursor: pointer;
+}
+
+/* Transition for panels */
+.transition-panel {
+  transition: width 150ms ease, height 150ms ease;
+}
+
+/* Prevent text selection during drag */
+.select-none-drag {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Custom tooltip style */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s;
+  background: #1e2233;
+  color: #e4e7ef;
+  border: 1px solid #2a2e3e;
+  z-index: 100;
+}
+
+html:not(.dark) [data-tooltip]::after {
+  background: #1a1d27;
+  color: #ffffff;
+  border: 1px solid #3a3f52;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}
